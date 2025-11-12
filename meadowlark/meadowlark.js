@@ -3,14 +3,8 @@ import { engine } from "express-handlebars";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { getFunction } from "./lib/fortune.js";
 
-const fortunes = [
-  "Conquer your fears or they will conquer you.",
-  "Rivers need springs.",
-  "Do not fear what you don't know.",
-  "You will have a pleasant surprise.",
-  "Whenever possible, keep it simple.",
-];
 const _dirname = dirname(fileURLToPath(import.meta.url));
 
 const app = express();
@@ -33,13 +27,14 @@ app.get("/", (req, res) => {
 });
 
 app.get("/about", (req, res) => {
-  let randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
-  res.render("about", { fortune: randomFortune });
+  res.render("about", { fortune: getFunction() });
 });
+
 //custom 404 error
 app.use((req, res, next) => {
-  res.render("400");
+  res.render("404");
 });
+
 //custom 500 error
 app.use((err, req, res, next) => {
   console.error(err.stack);
@@ -49,7 +44,8 @@ app.use((err, req, res, next) => {
 app.listen(app.get("port"), () => {
   console.log("server is running");
 });
-console.log(path.join(_dirname, "public"));
+
+// console.log(path.join(_dirname, "public"));
 // const port = 3000;
 // app.get("/", (req, res) => res.send("<h1>our first get method</h1>"));
 // app.get("/about", (req, res) => res.send("<h1>About</h1>"));
